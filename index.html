@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>인생사진관 · 사진관 안 가도, 인생 사진 (베타)</title>
+<style>
+:root{--b:#1f5fff;--ink:#14161a;--sub:#5d6470;--line:#e6e9ef;--bg:#f5f7fb;--soft:#eef3ff;--warn:#fff4e5;--warnT:#8a5a00}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Noto Sans KR",system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.beta{background:var(--ink);color:#cfd6e4;font-size:12.5px;text-align:center;padding:7px 14px}
+.beta b{color:#9db9ff}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.hd{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:28px;padding:14px 20px}
+.logo{font-weight:900;font-size:21px;letter-spacing:-.6px}.logo span{color:var(--b)}
+nav{display:flex;gap:22px;font-size:15px;color:var(--sub);margin-left:auto}
+nav a.on{color:var(--b);font-weight:700}
+.cta{background:var(--b);color:#fff;font-weight:700;padding:10px 18px;border-radius:10px;font-size:15px;white-space:nowrap}
+main{max-width:1200px;margin:0 auto;padding:36px 20px 80px}
+.eyebrow{color:var(--b);font-weight:700;font-size:14px;margin:0 0 6px}
+h1{font-size:46px;line-height:1.18;letter-spacing:-1.4px;margin:0 0 14px}
+h2{font-size:30px;letter-spacing:-.8px;margin:0 0 8px}
+h3{font-size:20px;margin:0 0 6px;letter-spacing:-.3px}
+.lead{color:var(--sub);font-size:18px;margin:0 0 24px}
+.note{color:var(--sub);font-size:13.5px}
+.btn{display:inline-block;border:0;background:var(--b);color:#fff;font-weight:700;font-size:16px;padding:14px 24px;border-radius:12px;cursor:pointer;font-family:inherit;text-align:center}
+.btn.ghost{background:var(--soft);color:var(--b)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pcard .ph{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:285/310;background:var(--bg)}
+.pcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.pcard:hover .ph img{transform:scale(1.03)}
+.tag{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.78);color:#fff;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px}
+.pcard h3{margin:12px 0 2px}.pcard .d{color:var(--sub);font-size:14px}.pcard .p{color:var(--b);font-weight:800;font-size:17px;margin-top:2px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 26px}
+.pill{border:0;background:var(--bg);color:var(--sub);font-weight:700;font-size:14px;padding:8px 16px;border-radius:99px;cursor:pointer;font-family:inherit}
+.pill.on{background:var(--b);color:#fff}
+.band{background:var(--soft);border-radius:18px;padding:22px 26px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.band b{display:block;font-size:16px}.band span{color:var(--sub);font-size:13.5px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:56px}
+.mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mosaic img{border-radius:14px;aspect-ratio:3/4;object-fit:cover;width:100%}
+.card{border:1.5px solid var(--line);border-radius:18px;padding:22px;background:#fff}
+.card.sel{border-color:var(--b);background:var(--soft)}
+.tier{cursor:pointer;position:relative}
+.tier .rec{position:absolute;top:-11px;right:18px;background:var(--b);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+.tier .pr{font-size:30px;font-weight:900;letter-spacing:-.6px;margin:4px 0}
+.tier .ds{color:var(--sub);font-size:14px;white-space:pre-line}
+.warn{background:var(--warn);color:var(--warnT);border-radius:12px;padding:12px 16px;font-size:14.5px;font-weight:700}
+.dark{background:var(--ink);color:#fff;border-radius:22px;padding:36px}
+.dark .note{color:#bfc6d2}
+.steps{display:flex;gap:8px;margin:0 0 26px;flex-wrap:wrap}
+.steps i{font-style:normal;font-size:13.5px;padding:6px 14px;border-radius:99px;background:var(--bg);color:var(--sub);font-weight:600}
+.steps i.on{background:var(--b);color:#fff}
+.drop{border:2px dashed #b9c8f5;border-radius:18px;padding:42px;text-align:center;background:var(--soft);cursor:pointer}
+label.chk{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--sub);margin:10px 0;cursor:pointer}
+label.chk input{margin-top:4px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0 18px}
+.cmp figure{margin:0;background:var(--bg);border-radius:16px;padding:12px}
+.cmp img,.cmp canvas{width:100%;border-radius:10px;display:block}
+.cmp figcaption{font-size:13px;color:var(--sub);margin-top:6px}
+.faq div{border-top:1px solid var(--line);padding:18px 0}
+.faq b{display:block;font-size:17px;margin-bottom:4px}.faq b:before{content:"Q  ";color:var(--b);font-weight:900}
+.faq span{color:var(--sub)}
+.lv img{border-radius:14px;width:100%;aspect-ratio:386/426;object-fit:cover}
+ul.ok,ul.no{margin:10px 0 0;padding-left:20px;font-size:16px}ul.ok li,ul.no li{margin:6px 0}
+.kpi{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:16px 0}
+.kpi div{background:var(--bg);border-radius:14px;padding:14px;font-size:13px;color:var(--sub)}.kpi b{display:block;font-size:24px;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+footer{background:var(--bg);color:var(--sub);font-size:13px;padding:28px 20px}
+footer .in{max-width:1200px;margin:0 auto}
+.hide{display:none!important}
+@media(max-width:860px){
+ h1{font-size:32px}h2{font-size:24px}.hd{flex-wrap:wrap;gap:10px}.cta{margin-left:auto}nav{order:3;width:100%;margin-left:0;overflow-x:auto;white-space:nowrap;gap:18px;font-size:14px}
+ .grid4{grid-template-columns:repeat(2,1fr);gap:14px}.grid3,.grid2,.hero,.cmp{grid-template-columns:1fr}
+ .band{grid-template-columns:1fr 1fr}.kpi{grid-template-columns:repeat(3,1fr)}
+ main{padding:24px 16px 60px}
+}
+</style>
+</head>
+<body>
+<div class="beta"><b>베타</b> · 1월 시범 운영 화면이에요. 지금은 결제가 없고, 미리보기는 실제 AI 대신 밝기 보정으로 흐름만 보여 줘요. 올린 사진은 서버로 가지 않아요.</div>
+<header><div class="hd">
+ <a class="logo" href="#/">인생<span>사진관</span></a>
+ <nav id="nav"><a href="#/all">전체 상품</a><a href="#/standard">보정 기준</a><a href="#/p/id">증명·여권</a><a href="#/maker">만든 사람</a><a href="#/faq">약속·질문</a></nav>
+ <a class="cta" href="#/all">사진 올리기</a>
+</div></header>
+<main id="app"></main>
+<footer><div class="in">인생사진관 · 만든 사람 김호수(한요술, 팀요술) · 사업자 정보 [가림] · <a href="#/privacy"><u>개인정보 처리방침(초안)</u></a> · 이용약관(준비 중)<br>모든 예시 이미지는 AI로 만든 예시이며 실제 고객 결과가 아니에요.</div></footer>
+
+<script>
+const ENDPOINT=""; // 운영 시: 구글 Apps Script 웹앱 주소(사진은 보내지 않고 단계 기록만)
+const P={
+ baby:{n:"100일·돌",st:"아이",img:"baby",d:"아기 얼굴은 원본 그대로, 배경·소품만",t:[["기본",3900,"대표컷 1장"],["플러스",19900,"대표컷 5장\n돌은 29,000원"],["프리미엄",39000,"10장 · 작가 마감\n돌은 49,000원"]]},
+ maternity:{n:"만삭",st:"결혼·가족",img:"maternity",d:"얼굴은 그대로, 배경·조명만",t:[["기본",3900,"1장"],["플러스",39000,"5장 · 배경 3종"],["프리미엄",99000,"시리즈 · 작가 마감"]]},
+ grad:{n:"졸업",st:"학생·취업",img:"grad",d:"가운·배경 합성, 얼굴은 그대로",t:[["기본",3900,"1장"],["플러스",14900,"3장 + 가족 공유"]]},
+ id:{n:"증명·여권",st:"학생·취업",img:"id",d:"AI 생성 없이 규격·밝기만",noAI:1,t:[["증명 검수 1종",4900,"여권·주민증·면허 중 1가지"],["3종 세트",6900,"여권·주민증·면허 한 번에"]]},
+ job:{n:"취업·이력서",st:"학생·취업",img:"job",d:"빛·옷·배경만 · 관공서 제출 불가",gov:1,t:[["기본",3900,"1장 · 자연 보정"],["플러스",12900,"3장 + 용도별 크기\n(이력서·링크드인·사원증)"],["프리미엄",29000,"작가 1:1 마감\n강도·옷 직접 상의"]]},
+ profile:{n:"직업 프로필",st:"학생·취업",img:"profile",d:"작가가 닮음 확인한 컷만 전달",gov:1,t:[["기본",9900,"5컷"],["플러스",19900,"40컷 · 직업별 콘셉트"],["프리미엄",39000,"작가 마감"]]},
+ wedding:{n:"웨딩 마무리",st:"결혼·가족",img:"wedding",d:"찍은 사진을 원본 기반으로 보정",t:[["기본",9900,"1장"],["플러스",29000,"5장"],["프리미엄",99000,"앨범용 · 작가 마감"]]},
+ family:{n:"가족 합성",st:"결혼·가족",img:"family",d:"못 온 가족도 각자 원본 얼굴로",t:[["플러스",39000,"가족 1장 · 최대 8명"],["프리미엄",49000,"작가 마감 · 액자 규격"]]},
+ seventy:{n:"칠순 연대기 영상",st:"부모님",img:"seventy",d:"옛 사진 복원 + 편집 영상",t:[["플러스",99000,"사진 20장 복원 + 3분 영상"]]},
+ elder:{n:"장수 사진",st:"부모님",img:"elder",d:"정면·의상·배경, 가족 확인 후 확정",night:1,t:[["기본",3900,"1장 · 파일"],["플러스",19900,"액자 규격 · 나이 맞춤"],["프리미엄",29000,"작가 마감"]]},
+ restore:{n:"옛 사진 복원",st:"부모님",img:"restore",d:"없는 얼굴을 지어내지 않아요",t:[["기본",3900,"1장"],["플러스",9900,"작가 손복원"],["프리미엄",19900,"3장 · 작가"]]},
+ pet:{n:"반려동물",st:"반려동물",img:"pet",d:"원본 기반 합성",t:[["기본",3900,"1장"],["플러스",9900,"5컷"]]}
+};
+const ORDER=["baby","maternity","grad","id","job","profile","wedding","family","seventy","elder","restore","pet"];
+const won=n=>n.toLocaleString("ko-KR")+"원";
+const $=id=>document.getElementById(id);
+const src=new URLSearchParams(location.search).get("utm_source")||"직접";
+const sid=(localStorage.getItem("lp_sid")||(Math.random().toString(36).slice(2,10)));localStorage.setItem("lp_sid",sid);
+function log(ev,d){const r={t:new Date().toISOString(),sid,src,ev,...(d||{})};const L=JSON.parse(localStorage.getItem("lp_log")||"[]");L.push(r);localStorage.setItem("lp_log",JSON.stringify(L));
+ if(ENDPOINT){try{navigator.sendBeacon(ENDPOINT,JSON.stringify(r))}catch(e){}}}
+function card(k){const p=P[k];return `<a class="pcard" href="#/p/${k}"><div class="ph"><img src="img/${p.img}.jpg" alt="${p.n}" loading="lazy"><span class="tag">AI 예시</span></div><h3>${p.n}</h3><div class="d">${p.d}</div><div class="p">${won(p.t[0][1])}${p.t.length>1?"부터":""}</div></a>`}
+const BAND=`<div class="band"><div><b>원본 포함</b><span>고른 가격 외 추가금 0원</span></div><div><b>닮지 않으면 다시</b><span>7일 안 · 아니면 전액 환불</span></div><div><b>작가 검수</b><span>12항목, 서명 후 발송</span></div><div><b>7일 뒤 자동 삭제</b><span>AI 학습에 안 써요</span></div></div>`;
+
+const V={};
+V.home=()=>`<section class="hero"><div><p class="eyebrow">현직 사진작가가 AI로 직접 만든 사진관</p><h1>사진관 안 가도,<br>인생 사진.</h1><p class="lead">100일부터 장수 사진까지. 폰 사진 한 장으로 미리보기는 무료, 닮지 않으면 결제하지 않아도 돼요.</p><div class="row"><a class="btn" href="#/all">무료 미리보기 받기</a><a class="btn ghost" href="#/standard">보정 기준 보기</a></div><p class="note" style="margin-top:12px">3,900원부터 · 원본 포함 · 추가금 0원</p></div>
+<div class="mosaic">${["baby","grad","job","wedding","family","elder"].map(k=>`<a href="#/p/${k}"><img src="img/${P[k].img}.jpg" alt="${P[k].n}"></a>`).join("")}</div></section>
+<h2>무엇이 필요하세요?</h2><p class="lead">12가지 모두 미리보기는 무료예요.</p><div class="grid4">${ORDER.slice(0,8).map(card).join("")}</div>
+<p style="margin-top:24px"><a class="btn ghost" href="#/all">12가지 전부 보기</a></p>
+<div class="dark" style="margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center"><div><p class="eyebrow" style="color:#9db9ff">보정 기준</p><h2>얼굴은 지키고,<br>빛·톤·옷·배경만.</h2><p class="note">하는 보정과 하지 않는 보정을 결제 전에 공개해요. 모든 사진은 작가가 원본과 나란히 4배 확대해 12가지를 보고 보내요.</p><a class="btn" style="margin-top:12px" href="#/standard">보정 기준 보기</a></div><img src="img/maker.jpg" style="border-radius:16px" alt="작가 검수 (AI 예시)"></div>${BAND}`;
+V.all=(f)=>{const st=["전체","아이","학생·취업","결혼·가족","부모님","반려동물"];f=f||"전체";const ks=ORDER.filter(k=>f==="전체"||P[k].st===f);
+ return `<p class="eyebrow">전체 상품 · 12가지</p><h1>인생 사진, 사진관 안 가고 집에서.</h1><p class="lead">폰 사진 한 장이면 돼요. 미리보기는 무료, 마음에 들 때만 결제해요.</p>
+ <div class="pills">${st.map(s=>`<button class="pill ${s===f?"on":""}" onclick="location.hash='#/all/${s}'">${s}</button>`).join("")}</div><div class="grid4">${ks.map(card).join("")}</div>${BAND}`};
+V.p=(k)=>{const p=P[k];if(!p)return V.all();
+ const lv=p.noAI?"":`<h3 style="margin-top:18px">보정 강도</h3><div class="row" id="lvRow">${["자연(기본)","단정","화보"].map((s,i)=>`<button class="pill ${i===0?"on":""}" onclick="pickLv(this)">${s}</button>`).join("")}</div>`;
+ const extra=k==="job"?`<h2 style="margin-top:48px">AI안과 원본 유지안, 나란히 보고 고르세요</h2><p class="lead">옷·배경을 바꾼 안이 부담되면 빛·톤만 고친 원본 유지안을 고르면 돼요. 값은 같아요.</p><div class="grid2"><div class="pcard"><div class="ph" style="aspect-ratio:590/508"><img src="img/job_ai.jpg"><span class="tag">AI안 · 옷·배경 교체 · AI 예시</span></div></div><div class="pcard"><div class="ph" style="aspect-ratio:590/508"><img src="img/job_orig.jpg"><span class="tag">원본 유지안 · 빛·톤만</span></div></div></div>`:"";
+ const idBox=p.noAI?`<div class="card" style="margin-top:18px;background:var(--bg);border:0"><b>기관 안내 (원문 확인)</b><div class="note" style="margin-top:6px">외교부: 여권 사진 'AI 편집·가공·합성' 불가 · 도로교통공단: 운전면허 'AI 사진' 불가 · 행정안전부: 주민등록증 AI 프로필 사진 불가</div></div>
+ <div class="dark" style="margin-top:18px;padding:24px"><b style="font-size:19px">약속은 '통과 보장'이 아니라 이것</b><div style="color:#9db9ff;font-weight:700;margin:6px 0">규격 검수 → 반려되면 무료 재작업 → 그래도 안 되면 전액 환불</div><div class="note">외교부는 휴대폰으로 찍은 사진을 권장하지 않아요. 반려가 걱정되면 동네 사진관 촬영을 권해 드려요.</div></div>`:"";
+ return `<p class="note"><a href="#/all">전체 상품</a> › ${p.n}</p><section class="hero" style="margin:12px 0 30px;align-items:start"><div class="pcard"><div class="ph" style="aspect-ratio:4/4.3"><img src="img/${p.img}.jpg" alt="${p.n}"><span class="tag">AI 예시</span></div></div>
+ <div><p class="eyebrow">${p.st}</p><h1>${p.n}</h1><p class="lead">${p.d}. ${p.noAI?"신분증 사진은 AI로 만들지 않아요.":"얼굴은 그대로 두고 빛·피부톤·옷·배경만 고쳐요."}</p>${lv}
+ ${p.gov?`<div class="warn" style="margin-top:18px">이력서·프로필 전용 · 관공서 제출 불가 (여권·주민증·면허는 '증명·여권')</div>`:""}${idBox}
+ <div class="row" style="margin-top:22px"><a class="btn" href="#/order/${k}">사진 올리고 무료 미리보기</a></div><p class="note" style="margin-top:8px">미리보기 약 3분 · 작가 검수 후 24시간 · 당일 급행 +9,900원${p.night?" · 야간 급행 +19,900원(밤 10시 접수분까지)":""}</p></div></section>
+ <h2>가격은 처음부터 전부</h2><p class="lead">원본 포함, 고른 가격 외 추가금 0원.</p><div class="grid3">${p.t.map((t,i)=>`<div class="card tier ${p.t.length>1&&i===1?"sel":""}">${p.t.length>2&&i===1?'<span class="rec">추천</span>':""}<b>${t[0]}</b><div class="pr">${won(t[1])}</div><div class="ds">${t[2]}</div></div>`).join("")}</div>${extra}${BAND}`};
+V.standard=()=>`<p class="eyebrow">보정 기준 · 먼저 공개합니다</p><h1>얼굴은 지키고,<br>빛·톤·옷·배경만.</h1><p class="lead">사진관·AI 서비스 28곳의 보정 방법을 연구했어요. 하는 보정과 하지 않는 보정을 결제 전에 보여드려요.</p>
+<div class="grid3 lv">${[["lv_natural","자연 (기본)","잡티만 줄이고 피부결은 남겨요"],["lv_neat","단정","톤을 고르게, 면접·사원증용"],["lv_editorial","화보","조명·대비를 강하게, 프로필용"]].map(x=>`<div><div class="pcard"><div class="ph" style="aspect-ratio:386/426"><img src="img/${x[0]}.jpg"><span class="tag">AI 예시</span></div></div><h3 style="margin-top:10px">${x[1]}</h3><div class="note">${x[2]}</div></div>`).join("")}</div>
+<div class="grid2" style="margin-top:36px"><div class="card" style="background:var(--soft);border:0"><h3 style="color:var(--b)">✓ 하는 보정</h3><ul class="ok"><li>밝기·색 맞추기</li><li>잡티 '줄이기' (모공·결은 남김)</li><li>조명 방향 정리</li><li>잔머리·옷 주름</li><li>배경·의상 교체 (용도가 허락할 때만)</li><li>옛 사진 복원</li></ul></div>
+<div class="card" style="background:var(--bg);border:0"><h3 style="color:#d33">✕ 하지 않는 보정</h3><ul class="no"><li>얼굴형·눈 크기·턱선·체형 바꾸기</li><li>피부를 지워서 매끈하게</li><li>여권·주민증·면허 사진 AI 처리</li><li>없는 얼굴 지어내기</li><li>나이 바꾸기</li></ul></div></div>
+<div class="dark" style="margin-top:36px"><p class="eyebrow" style="color:#9db9ff">작가 검수</p><h2>원본과 나란히, 4배 확대해서 12가지를 봅니다.</h2><div class="grid3" style="margin-top:14px;font-size:15px">${["눈매·눈 색","코·입 모양","얼굴형·턱선","점·흉터 등 그 사람다운 특징","헤어라인","치아·안경","나이 표류","피부결 (100% 확대 시 모공)","손·귀·목 왜곡","빛 방향·그림자 일관","의상·배경 경계","규격·용도 표기"].map((s,i)=>`<div><b style="color:#9db9ff">${String(i+1).padStart(2,"0")}</b>  ${s}</div>`).join("")}</div><p class="note" style="margin-top:14px">통과 못 하면 다시 만들거나 작가가 직접 고쳐요. 서명한 뒤에만 보내요.</p></div>
+<h2 style="margin-top:36px">AI는 이렇게 씁니다</h2><div class="grid4">${["얼굴 영역 잠금","배경·옷만 생성","원본 얼굴 다시 합성","닮음 미달은 보기 전 폐기"].map((s,i)=>`<div class="card" style="background:var(--bg);border:0"><b style="color:var(--b);font-size:22px">${i+1}</b> <b>${s}</b></div>`).join("")}</div>`;
+V.maker=()=>`<div class="dark"><p class="eyebrow" style="color:#9db9ff">만든 사람</p><h1>현직 사진작가 김호수가<br>AI로 직접 만든 사진관.</h1><p class="note" style="font-size:18px">"나는 지금도 기업 행사·인터뷰·뷰티 현장에서 직접 찍고 직접 보정한다. 그래서 사진관에서 시간이 어디서 새는지, 돈이 어디서 붙는지, 무엇이 사람을 딴사람으로 만드는지 안다."</p>
+<div class="pcard" style="margin:24px 0"><div class="ph" style="aspect-ratio:1200/560"><img src="img/maker.jpg"><span class="tag">AI 예시 · 실제 작업 사진으로 교체 예정</span></div></div>
+<div class="grid3">${[["지금도 현장에서 찍어요","기업 행사·ESG/IR·인터뷰·뷰티 촬영과 보정을 직접 해요."],["AI 팀과 만들어요","기획·개발·운영을 AI로 가볍게 해서 1~3만 원이 가능해요."],["결과는 작가가 책임져요","모든 사진을 12가지 기준으로 보고 서명한 뒤 보내요."]].map(x=>`<div style="background:#1f2229;border-radius:16px;padding:20px"><h3>${x[0]}</h3><div class="note">${x[1]}</div></div>`).join("")}</div>
+<p style="color:#9db9ff;margin-top:20px">작업 기록은 네이버 블로그 'hosu_photo'에 매주 올려요.</p></div>`;
+V.faq=()=>`<p class="eyebrow">약속</p><h1>결제 전에 먼저 약속해요.</h1><div class="grid3" style="margin:18px 0 40px">${[["①","가격은 처음부터 전부 공개","원본 포함. 고른 가격 외 추가금 0원."],["②","닮지 않으면 내보내지 않아요","작가가 원본과 나란히 놓고 확인해요. 신분증 사진은 AI 없이 규격·밝기만."],["③","마음에 안 들면 7일 안 다시","같은 요청 범위는 횟수 제한 없이. 닮지 않으면 전액 환불."]].map(x=>`<div class="card" style="background:var(--bg);border:0"><b style="color:var(--b);font-size:26px">${x[0]}</b><h3 style="margin-top:8px">${x[1]}</h3><div class="note">${x[2]}</div></div>`).join("")}</div>
+<h2>자주 묻는 질문</h2><div class="faq">${[["올린 사진은 어떻게 되나요?","결과를 보낸 뒤 7일이 지나면 자동으로 지워요. AI 학습에 쓰지 않는 도구만 써요."],["얼마나 걸려요?","미리보기는 약 3분, 작가 검수 후 받기까지 24시간이에요. 당일 급행은 +9,900원."],["여권 사진도 되나요?","돼요. 단 AI 없이 밝기·규격만 맞춰요. 반려되면 무료 재작업, 그래도 안 되면 환불해요."],["취업 사진을 관공서에 내도 되나요?","안 돼요. 옷·배경을 바꾼 사진은 이력서·프로필 전용이에요."],["부모님 사진이 한 장뿐이고 흐려요.","그 한 장으로 시작해요. 없는 얼굴을 지어내지 않고, 가족이 확인한 뒤 확정해요. 급할 땐 야간 급행 +19,900원(밤 10시 접수분까지)."],["인화·액자도 해 주나요?","지금은 디지털 파일만 드려요. 인화용 규격 파일이 함께 가요."],["가족이랑 같이 볼 수 있나요?","링크 하나로 형제·가족이 같이 보고 고를 수 있어요."]].map(q=>`<div><b>${q[0]}</b><span>${q[1]}</span></div>`).join("")}</div>`;
+V.privacy=()=>`<h1>개인정보 처리방침 (초안)</h1><p class="note">법률 검토 전 초안이에요. 정식 오픈 전에 사업자 정보와 위탁사를 채우고 검토를 받아요.</p><div class="faq">${[["모으는 정보","올린 사진, 고른 상품·옵션, 결과를 받을 연락처(결제 시), 접속 기록(쿠키 아님, 단계 기록). 실물(인화·액자) 배송을 고르면 받는 사람 이름·주소·연락처."],["쓰는 목적","사진 보정·복원 결과 만들기, 작가 검수, 결과 전달, 서비스 개선 통계."],["보관 기간","올린 사진·결과물: 전달 후 7일 뒤 자동 삭제. 결제 기록: 전자상거래법상 보관 기간 동안."],["배송 정보(실물 옵션)","목적: 인화물 발송과 분실·불량 재발송 안내만. 처리 위탁: 인화·포장·발송(대표 가족 [가림]), 우체국·택배사. 보유: 발송 완료 후 7일, 이후 지체 없이 파기(개인정보보호법 제21조). 파기: 시트 칸 삭제, 출력한 주소 라벨 사본은 세절. 결제·거래 기록은 전자상거래법 보관 기간."],["AI 처리와 국외 이전","사진은 학습에 쓰지 않는 AI 서비스(해외 서버 포함 가능)로 처리해요. 이용 업체와 나라는 정식 오픈 때 여기 적어요. [가림]"],["가족·타인 사진","가족 사진은 가족이 쓰는 목적만. 사진 속 본인이 삭제를 요청하면 바로 지워요."],["문의","사업자 정보·문의처 [가림]"]].map(q=>`<div><b>${q[0]}</b><span>${q[1]}</span></div>`).join("")}</div>`;
+
+let O={};
+V.order=(k)=>{const p=P[k]||P.job;O={k,img:null,tier:p.t.length>1?1:0,lv:"자연(기본)"};log("주문 시작",{product:p.n});
+ return `<p class="note"><a href="#/p/${k}">${p.n}</a> › 사진 올리기</p><div class="steps" id="stp">${["1 사진","2 고르기","3 미리보기","4 신청","5 받기"].map((s,i)=>`<i class="${i===0?"on":""}">${s}</i>`).join("")}</div>
+ <section id="o0"><h2>사진 한 장을 올려 주세요</h2><p class="lead">${p.noAI?"흰 벽 앞, 정면, 그림자 없이. 안경 반사가 없게 찍어 주세요.":"정면에 가까울수록, 밝을수록 결과가 좋아요."}</p>
+ <div class="drop" onclick="$('file').click()"><b>여기를 눌러 사진 고르기</b><div class="note">JPG·PNG · 베타에선 사진이 내 폰·PC 밖으로 나가지 않아요</div></div><input type="file" id="file" accept="image/*" class="hide" onchange="pickFile(this)">
+ <div class="warn hide" id="qwarn" style="margin-top:12px"></div><img id="thumb" class="hide" style="max-height:220px;border-radius:12px;margin-top:14px">
+ <label class="chk"><input type="checkbox" id="c1" onchange="chk0()"> 본인 또는 가족 사진이고, 사진 속 사람이 쓰는 데 동의했어요. 요청하면 바로 지워요.</label>
+ <label class="chk"><input type="checkbox" id="c2" onchange="chk0()"> ${p.noAI?"규격·밝기만 맞추고 AI로 만들지 않는다는 걸 알아요.":"결과물에 'AI 보정' 표시가 들어가고, 올린 사진은 7일 뒤 지워지는 걸 알아요."}</label>
+ <button class="btn" id="n0" disabled onclick="step(1)">다음: 고르기</button></section>
+ <section id="o1" class="hide"><h2>무엇으로 받을까요?</h2><div class="grid3" style="margin:18px 0">${p.t.map((t,i)=>`<div class="card tier ${i===O.tier?"sel":""}" onclick="pickTier(${i},this)">${p.t.length>2&&i===1?'<span class="rec">추천</span>':""}<b>${t[0]}</b><div class="pr">${won(t[1])}</div><div class="ds">${t[2]}</div></div>`).join("")}</div>
+ ${p.noAI?"":`<h3>보정 강도</h3><div class="row" id="lvRow">${["자연(기본)","단정","화보"].map((s,i)=>`<button class="pill ${i===0?"on":""}" onclick="pickLv(this)">${s}</button>`).join("")}</div>`}
+ <div class="row" style="margin-top:20px"><button class="btn ghost" onclick="step(0)">이전</button><button class="btn" onclick="preview()">무료 미리보기 만들기</button></div></section>
+ <section id="o2" class="hide"><h2>${k==="restore"||k==="elder"||k==="seventy"?"가족이 보기에 같은 분인가요?":"내가 보기에 나 맞나요?"}</h2><p class="lead">원본 옆에 놓고 비교해 보세요. 미리보기는 저해상도·워터마크예요.</p>
+ <div class="cmp"><figure><img id="orig"><figcaption>올린 원본</figcaption></figure><figure><canvas id="pv"></canvas><figcaption>미리보기 · 베타는 밝기 보정 흉내 (실제는 AI + 작가 검수)</figcaption></figure></div>
+ <div class="row"><button class="btn ghost" onclick="judge(1)">네, 맞아요</button><button class="btn ghost" onclick="judge(0)">아니에요, 달라요</button></div><p class="note" id="jmsg"></p></section>
+ <section id="o3" class="hide"><h2>신청하기</h2><p class="lead">베타 기간엔 결제를 받지 않아요. 신청만 기록하고, 1월 정식 시범 때 같은 가격으로 먼저 안내해요.</p>
+ <div class="card" style="max-width:520px"><div class="row" style="justify-content:space-between"><b id="sumN"></b><b id="sumP" style="color:var(--b);font-size:24px"></b></div><div class="note" id="sumD"></div>
+ <label class="chk"><input type="checkbox" id="rush"> 당일 급행 +9,900원</label>
+ <button class="btn" style="width:100%;margin-top:8px" onclick="apply()">이 가격으로 신청 (결제 없음)</button></div></section>
+ <section id="o4" class="hide"><h2>신청됐어요</h2><p class="lead">정식 시범이 열리면 이 화면에서 원본 해상도로 받아요. 마음에 안 들면 7일 안 다시, 닮지 않으면 전액 환불.</p>
+ <div class="row"><button class="btn" onclick="shareL()">가족과 같이 보기 링크 복사</button><a class="btn ghost" href="#/all">다른 사진도 해 보기</a></div><p class="note" id="smsg"></p></section>`};
+function step(n){[0,1,2,3,4].forEach(i=>$("o"+i).classList.toggle("hide",i!==n));[...$("stp").children].forEach((e,i)=>e.classList.toggle("on",i===n));scrollTo(0,0)}
+function chk0(){$("n0").disabled=!(O.img&&$("c1").checked&&$("c2").checked)}
+function pickFile(inp){const f=inp.files[0];if(!f)return;const im=new Image();im.onload=()=>{O.img=im;$("thumb").src=im.src;$("thumb").classList.remove("hide");const w=$("qwarn");
+ const s=Math.min(im.width,im.height);if(s<600){w.textContent="사진이 작아요("+im.width+"×"+im.height+"). 그래도 진행할 수 있지만, 더 큰 원본이 있으면 결과가 좋아요.";w.classList.remove("hide")}else w.classList.add("hide");
+ log("사진 올림",{product:P[O.k].n,px:im.width+"x"+im.height,small:s<600});chk0()};im.src=URL.createObjectURL(f)}
+function pickTier(i,el){O.tier=i;[...el.parentNode.children].forEach(c=>c.classList.remove("sel"));el.classList.add("sel")}
+function pickLv(el){[...el.parentNode.children].forEach(c=>c.classList.remove("on"));el.classList.add("on");O.lv=el.textContent}
+function render(cv,maxW,wm){const im=O.img,sc=Math.min(1,maxW/im.width);cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);const x=cv.getContext("2d");
+ const f={"자연(기본)":"brightness(1.08) contrast(1.04) saturate(1.03)","단정":"brightness(1.06) contrast(1.1) saturate(.92)","화보":"brightness(1.04) contrast(1.22) saturate(1.1)"}[O.lv]||"brightness(1.06)";
+ x.filter=P[O.k].noAI?"brightness(1.07)":f;x.drawImage(im,0,0,cv.width,cv.height);x.filter="none";
+ if(wm){x.save();x.translate(cv.width/2,cv.height/2);x.rotate(-.5);x.font="bold "+Math.round(cv.width/12)+"px sans-serif";x.fillStyle="rgba(255,255,255,.55)";x.textAlign="center";x.fillText("미리보기 · 인생사진관",0,0);x.restore()}}
+function preview(){const t=P[O.k].t[O.tier];render($("pv"),520,true);$("orig").src=O.img.src;log("미리보기",{product:P[O.k].n,tier:t[0],price:t[1],lv:O.lv});step(2);$("jmsg").textContent=""}
+function judge(ok){const t=P[O.k].t[O.tier];log(ok?"같은 사람":"다른 사람",{product:P[O.k].n,tier:t[0]});
+ if(ok){$("sumN").textContent=P[O.k].n+" · "+t[0];$("sumP").textContent=won(t[1]);$("sumD").textContent=t[2].replace(/\n/g," · ")+(P[O.k].noAI?"":" · 강도 "+O.lv);step(3)}
+ else $("jmsg").textContent="닮지 않았다면 신청하지 마세요. 다른 사진(정면·밝은 곳)으로 다시 해 보거나, 작가 손보정을 골라 주세요."}
+function apply(){const t=P[O.k].t[O.tier];log("신청",{product:P[O.k].n,tier:t[0],price:t[1]+($("rush").checked?9900:0),bundle:O.tier>0,rush:$("rush").checked});step(4)}
+function shareL(){const u=location.origin+location.pathname+"?utm_source=가족공유#/p/"+O.k;try{navigator.clipboard.writeText(u)}catch(e){}$("smsg").textContent="복사됐어요: "+u;log("같이 보기",{product:P[O.k].n})}
+
+V.ops=()=>{const L=JSON.parse(localStorage.getItem("lp_log")||"[]");const c=e=>L.filter(x=>x.ev===e).length;const ap=L.filter(x=>x.ev==="신청");const b=ap.filter(x=>x.bundle).length;
+ const byP={};L.forEach(x=>{if(!x.product)return;byP[x.product]=byP[x.product]||{};byP[x.product][x.ev]=(byP[x.product][x.ev]||0)+1});
+ const bySrc={};L.forEach(x=>{bySrc[x.src]=bySrc[x.src]||{};bySrc[x.src][x.ev]=(bySrc[x.src][x.ev]||0)+1});
+ const ev=["주문 시작","사진 올림","미리보기","같은 사람","신청","같이 보기"];
+ return `<h1>운영 측정 (베타)</h1><p class="lead">이 브라우저에 쌓인 기록이에요. 운영 땐 단계 기록만 구글 시트로 모아요(사진은 안 보냄).</p>
+ <div class="kpi">${ev.map(e=>`<div><b>${c(e)}</b>${e}</div>`).join("")}</div>
+ <p><b>미리보기→신청</b> ${c("미리보기")?Math.round(c("신청")/c("미리보기")*100):0}% · <b>묶음 선택률</b> ${ap.length?Math.round(b/ap.length*100):0}% (판정선: 20건 중 4건↑) · <b>'같은 사람' 판정률</b> ${c("미리보기")?Math.round(c("같은 사람")/c("미리보기")*100):0}% · <b>작은 사진 비율</b> ${c("사진 올림")?Math.round(L.filter(x=>x.ev==="사진 올림"&&x.small).length/c("사진 올림")*100):0}%</p>
+ <h3 style="margin-top:20px">상품별</h3><table><tr><th>상품</th>${ev.map(e=>`<th>${e}</th>`).join("")}</tr>${Object.entries(byP).map(([k,v])=>`<tr><td>${k}</td>${ev.map(e=>`<td>${v[e]||0}</td>`).join("")}</tr>`).join("")}</table>
+ <h3 style="margin-top:20px">유입 채널별 (주소 뒤 ?utm_source=블로그 등)</h3><table><tr><th>채널</th>${ev.map(e=>`<th>${e}</th>`).join("")}</tr>${Object.entries(bySrc).map(([k,v])=>`<tr><td>${k}</td>${ev.map(e=>`<td>${v[e]||0}</td>`).join("")}</tr>`).join("")}</table>
+ <p style="margin-top:16px"><button class="btn ghost" onclick="if(confirmClear())route()">기록 지우기</button></p>`};
+function confirmClear(){localStorage.removeItem("lp_log");return true}
+
+function route(){const h=location.hash.replace(/^#\/?/,"").split("/").map(decodeURIComponent);const [a,b]=h;let html;
+ if(!a)html=V.home();else if(a==="all")html=V.all(b);else if(a==="p")html=V.p(b);else if(a==="order")html=V.order(b);else if(V[a])html=V[a]();else html=V.home();
+ $("app").innerHTML=html;scrollTo(0,0);
+ document.querySelectorAll("#nav a").forEach(e=>e.classList.toggle("on",location.hash.startsWith(e.getAttribute("href"))));
+ if(a!=="ops"&&a!=="order")log("페이지",{page:a||"홈",product:a==="p"&&P[b]?P[b].n:undefined})}
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
